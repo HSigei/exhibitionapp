@@ -4,7 +4,8 @@ Best host for this project: Railway (PHP + MySQL).
 Vercel is not recommended for this app because it is a stateful PHP + MySQL web app.
 
 What was prepared in this repo
-- Dockerfile added for production PHP/Apache runtime.
+- Railway native config added in railway.json (no Docker required).
+- composer.json added so Railway detects PHP runtime correctly.
 - db.php now auto-creates required tables on first run.
 - db.php now auto-creates a default admin account if missing.
 - Environment variables are documented in .env.example.
@@ -14,7 +15,7 @@ Quick deploy on Railway (recommended)
 2) Go to Railway and create a new project.
 3) Add a MySQL service in the same Railway project.
 4) Add a service from GitHub and select this repository.
-5) Railway will detect Dockerfile and build automatically.
+5) Railway will use Nixpacks and start with the command in railway.json.
 6) In the web service Variables tab, set these values:
    - DB_HOST = your Railway MySQL host
    - DB_USER = your Railway MySQL user
