@@ -1,11 +1,16 @@
 <?php
 // db.php
-$DB_HOST = getenv('DB_HOST') ?: 'localhost';
-$DB_USER = getenv('DB_USER') ?: 'root';
-$DB_PASS = getenv('DB_PASS') ?: '12345678';
-$DB_PORT = getenv('DB_PORT') ?: (getenv('MYSQLPORT') ?: '3306');
-$DB_NAME = getenv('DB_NAME') ?: (getenv('MYSQLDATABASE') ?: 'eventdb');
+$DB_HOST = trim((string)(getenv('DB_HOST') ?: getenv('MYSQLHOST') ?: '127.0.0.1'));
+$DB_USER = trim((string)(getenv('DB_USER') ?: getenv('MYSQLUSER') ?: 'root'));
+$DB_PASS = (string)(getenv('DB_PASS') ?: getenv('MYSQLPASSWORD') ?: '12345678');
+$DB_PORT = (string)(getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: '3306');
+$DB_NAME = trim((string)(getenv('DB_NAME') ?: getenv('MYSQLDATABASE') ?: 'eventdb'));
 $DB_CHARSET = getenv('DB_CHARSET') ?: 'utf8mb4';
+
+if ($DB_HOST === 'localhost') {
+    // Force TCP on hosted platforms where Unix socket is unavailable.
+    $DB_HOST = '127.0.0.1';
+}
 
 $conn = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME, (int)$DB_PORT);
 
